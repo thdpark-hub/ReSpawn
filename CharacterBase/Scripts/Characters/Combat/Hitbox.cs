@@ -11,7 +11,7 @@ namespace Game.Characters
     /// </summary>
     public sealed class Hitbox : MonoBehaviour
     {
-        [SerializeField] private CharacterCore owner;
+        [SerializeField] private CharacterCore owner; // 플레이어 히트박스만. 몬스터 히트박스는 비워 둔다.
         [SerializeField] private Vector3 halfExtents = new Vector3(0.6f, 0.6f, 0.8f);
         [SerializeField] private LayerMask hurtboxMask;
         [SerializeField] private int maxHitsPerQuery = 8;
@@ -31,8 +31,11 @@ namespace Game.Characters
 
         // 구현: if (!_open) return;
         //   Physics.OverlapBoxNonAlloc(transform.position, halfExtents, _buffer, transform.rotation, hurtboxMask, QueryTriggerInteraction.Collide)
-        //   → 각 콜라이더의 Hurtbox: owner 자신 제외, 팀 체크([TODO] NetworkSync.TeamId), _alreadyHit 중복 제외
-        //   → hurtbox.Core.Health.ServerApplyDamage(_template 에 DamageMultiplier·hitPoint 반영)
+        //   → 각 콜라이더의 Hurtbox:
+        //       자기 자신 제외 (hurtbox.Health == GetComponentInParent<CharacterHealth>()),
+        //       진영 (공격자가 몬스터면 !hurtbox.IsEnemy 만, 플레이어면 hurtbox.IsEnemy 만 — 공격자 진영은 이 Hitbox 의 Tag 나 부모 Hurtbox 로 판단),
+        //       팀 체크([TODO] NetworkSync.TeamId, 플레이어끼리), _alreadyHit 중복 제외
+        //   → hurtbox.Health.ServerApplyDamage(_template 에 DamageMultiplier·hitPoint 반영)
         //   [TODO: 결정 필요] 지연 보상: 공격자 화면 기준 판정이 필요하면 FishNet Lag Compensation(ColliderRollback) 검토
         //   [TODO: 결정 필요] FixedUpdate 대신 FishNet TimeManager.OnTick 에서 돌릴지 (예측 이동을 쓰면 틱 기준이 맞다)
         private void FixedUpdate() { }

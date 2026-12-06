@@ -68,7 +68,8 @@ namespace Game.Characters
         // 호출: FishNet. 서버·클라 모두. OnStartServer/OnStartClient 보다 먼저.
         // 구현: 순서가 의존성이다. 바꿀 땐 이유를 주석으로.
         //   1) movement.Initialize(this)      — 스탯(이동속도·점프) 적용
-        //   2) health.Initialize(this)        — 서버면 최대/현재 체력 세팅 (내부에서 IsServerInitialized 분기)
+        //   2) health.Initialize(definition.BaseStats.maxHealth) — 서버면 최대/현재 체력 세팅 (내부에서 IsServerInitialized 분기)
+        //      if (IsServerInitialized) health.ServerDied += _ => { movement.AddMoveLock(); abilities.ServerCancelAll(); };
         //   3) networkSync.Initialize(this)   — SyncVar 구독, (서버) characterId 기록
         //   4) abilities.Initialize(this)     — 능력 수집·슬롯 매핑 (Health 이벤트 구독하므로 2 이후)
         //   5) IsReady = true; Ready?.Invoke();

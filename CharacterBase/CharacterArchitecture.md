@@ -143,7 +143,7 @@ Assets/_Game/
 | [CharacterDefinition.cs](Assets/_Game/Scripts/Characters/Data/CharacterDefinition.cs) | ScriptableObject | ID·이름·모델·AOC·Avatar·스탯·아이콘·능력 메타·네트워크 프리팹. `CharacterStats`, `AbilityInfo` 포함 |
 | [CharacterCore.cs](Assets/_Game/Scripts/Characters/Core/CharacterCore.cs) | NetworkBehaviour | 참조 허브 + 초기화 순서 (`Awake` 로컬 준비 → `OnStartNetwork` 네트워크 초기화) |
 | [CharacterMovement.cs](Assets/_Game/Scripts/Characters/Core/CharacterMovement.cs) | NetworkBehaviour | CharacterController 이동·점프·중력·외부 힘·루트모션. `MoveInput` 포함 |
-| [CharacterHealth.cs](Assets/_Game/Scripts/Characters/Core/CharacterHealth.cs) | NetworkBehaviour | 서버 권한 체력 SyncVar. `DamageInfo`, 확장 지점 `IDamageModifier` 포함 |
+| [CharacterHealth.cs](Assets/_Game/Scripts/Characters/Core/CharacterHealth.cs) | NetworkBehaviour | 서버 권한 체력 SyncVar. 플레이어·몬스터 공통 (`Initialize(maxHealth)`, 서버 이벤트 `ServerDamaged`/`ServerDied`). `DamageInfo`, 확장 지점 `IDamageModifier` 포함 |
 | [CharacterNetworkSync.cs](Assets/_Game/Scripts/Characters/Core/CharacterNetworkSync.cs) | NetworkBehaviour | 플레이어 이름·characterId·팀 SyncVar |
 | [CharacterInput.cs](Assets/_Game/Scripts/Characters/Core/CharacterInput.cs) | MonoBehaviour | 소유자 전용 입력 → Movement / AbilityController ([흐름①]) |
 | [LocalPlayerBinder.cs](Assets/_Game/Scripts/Characters/Core/LocalPlayerBinder.cs) | NetworkBehaviour | **완성본.** 소유자일 때 카메라·HUD·입력 연결/해제 |

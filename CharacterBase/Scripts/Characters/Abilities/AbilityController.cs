@@ -46,7 +46,7 @@ namespace Game.Characters
         //   _core = core;
         //   abilitiesContainer.GetComponentsInChildren<CharacterAbility>(true) 순회
         //     → 같은 슬롯이 이미 차 있으면 LogError (Variant 설정 실수) → _bySlot[(int)a.Slot] = a → a.Initialize(core)
-        //   if (IsServerInitialized) core.Health.Died += ServerCancelAll;
+        //   (사망 시 능력 취소는 CharacterCore 가 health.ServerDied 에서 ServerCancelAll 을 부른다)
         public void Initialize(CharacterCore core) { }
 
         /// <summary>[흐름②] 소유 클라에서 발동 시도. 호출: CharacterInput.</summary>
