@@ -1029,7 +1029,7 @@ MonoBehaviour:
   groundCheckRadius: 0.25
   groundMask:
     serializedVersion: 2
-    m_Bits: 4294966015
+    m_Bits: 567
   gravity: -20
 --- !u!114 &8712570683862581876
 MonoBehaviour:

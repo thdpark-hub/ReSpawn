@@ -333,3 +333,22 @@ B 로 바꿀 이유가 생기면(매치 중 교체, 캐릭터 수십 명, 스킨
 | 카메라 방식 | PlayerCameraRig | 3인칭 확정. 현재 OrbitalFollow(자유 궤도) — 숄더뷰가 필요하면 ThirdPersonFollow + CameraTarget 회전 코드 |
 | 스킬 키 배치 | CharacterInput | InputSystem_Actions 에 Skill1/Skill2/Ultimate 추가 |
 | Locomotion 형태 | AC_Character_Base | 2D 스트레이프 / 1D |
+
+---
+
+## 8. 초원 맵 네트워크 테스트 씬
+
+`Assets/_Game/Scenes/Meadow_NetTest.unity` — 맵 팀의 `Potioneer_World_Meadow.unity` 를 복사해 아래를 붙인 씬. 원본 맵 씬은 건드리지 않는다 (맵 팀 검수 도구 `Tools > Potioneer` 가 원본에서 그대로 동작).
+이 씬은 맵 파일(`Assets/PotioneerMeadow` 등)과 `prototype` 프리팹에 의존하므로 GitHub `CharacterBase` 에는 올리지 않는다 — NetWork 프로젝트에만 있다.
+
+| 추가된 것 | 내용 |
+|---|---|
+| NetworkManager | NetworkManager + Tugboat(UDP 7770) + PlayerSpawner + NetworkHUD(시작 버튼). SampleScene 과 같은 구성 |
+| PlayerSpawner | 스폰 프리팹 = 기존 `Assets/Scripts/Player/DefualtMove/prototype.prefab` (SampleScene 과 같은 플레이어), 스폰 지점 = `NetSpawnPoints/NetSpawn_1~4` (맵 시작점 둘레 1.5m, 지형 높이에 맞춤) |
+| Main Camera | `CinemachineBrain` 추가 — prototype 안의 `PlayerVCam` 이 이걸로 화면을 잡는다 |
+
+카메라·이동은 prototype 자체(`PlayerController`, `PlayerLook`, `PlayerVCam`)가 담당하므로 이 씬에는 `PF_PlayerFollowCamera`/`PF_PlayerHUD` 를 넣지 않는다 (넣으면 카메라가 경쟁).
+`PF_Character_Base` 기반 캐릭터로 바꾸는 시점에 스폰 프리팹을 교체하고 두 씬용 프리팹을 다시 넣는다.
+
+확인된 것 (배치 플레이 모드, 호스트): prototype 스폰 → 지형 위 착지 → 화면 = 플레이어의 PlayerVCam → 전진 입력 1.5초에 7.5m 이동(걷기 5m/s), 지형을 따라감. 런타임 오류 없음.
+맵 경계 기절(`MeadowBoundaryActor`)은 아직 붙이지 않음 — 네트워크 권한(서버에서만 판정) 설계 후 연결.
